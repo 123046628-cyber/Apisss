@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Sistema de Gestión de Biblioteca</h1>
+
+    <form action="/buscar" method="get">
+        <input type="text" name="q" placeholder="Buscar por título o autor">
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if libros %}
+       <ul>
+    {% for libro in libros %}
+        <li>
+            <a href="/libro/{{ libro.id }}">
+                <strong>{{ libro.titulo }}</strong><br>
+                {{ libro.autor }}
+            </a>
+        </li>
+    {% endfor %}
+</ul>
+
+    {% else %}
+        <p class="empty">No se encontraron libros.</p>
+    {% endif %}
+</div>
+{% endblock %}
+
